@@ -1,0 +1,58 @@
+dataset:
+  name: Store Sales - Time Series Forecasting
+  source_url: https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data
+  source_type: Kaggle competition
+  use_scope: educational competition analysis
+  raw_dir: data/raw/store_sales
+  files:
+    - train.csv
+    - test.csv
+    - stores.csv
+    - transactions.csv
+    - holidays_events.csv
+    - oil.csv
+    - sample_submission.csv
+
+forecast_contract:
+  target: sales
+  entity_grain:
+    - store_nbr
+    - family
+  frequency: daily
+  train_end: 2017-08-15
+  forecast_start: 2017-08-16
+  forecast_end: 2017-08-31
+  horizon_days: 16
+  output: nonnegative point forecast per test id
+  competition_metric: RMSLE
+  timezone: Ecuador local calendar date; exact timezone not required by date-only files
+  update_cadence: competition batch
+
+availability:
+  known_future:
+    - date and calendar features
+    - store_nbr and family
+    - onpromotion from test.csv
+    - static store metadata
+    - holiday calendar after transferred-event resolution
+  observed_past_only:
+    - sales
+    - transactions
+    - realized oil price
+  prohibited:
+    - same-day or future sales
+    - same-day or future transactions
+    - backward-filled oil values from after a forecast origin
+
+events:
+  public_paydays:
+    - day 15 of each month
+    - last calendar day of each month
+  ecuador_earthquake_date: 2016-04-16
+
+quality_semantics:
+  fractional_sales_valid: true
+  absent_christmas_dates: store_closure_not_applicable
+  zero_sales: observed_zero
+  all_zero_series: retain_and_flag
+  negative_sales_allowed: false

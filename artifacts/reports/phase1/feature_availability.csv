@@ -1,0 +1,9 @@
+field,event_time,available_to_model_time,classification,test_available,rule
+train.sales,train.date,after sales day,target / observed-past,no,lags and shifted rolling features only
+train/test.onpromotion,row date,before forecast origin for test,known-future,yes,safe for matching date/store/family
+stores.*,static,before forecast origin,static,yes,safe after validated store_nbr join
+holidays_events.*,holiday date,calendar-known,known-future calendar,yes,resolve transferred/local/regional/national scope before joining
+oil.dcoilwtico,oil date,publication time unknown,observed-past / conditionally known,partial,use origin-safe forward fill or scenario; never backward fill from future
+transactions.transactions,transaction date,after store day closes,observed-past,no,lags and shifted rolling features only
+calendar/payday,row date,calendar-known,known-future derived,yes,15th and month-end flags are safe
+earthquake regime,2016-04-16 onward,historical event,observed intervention,derived,use for historical regime diagnostics; do not imply future earthquakes

@@ -1,0 +1,173 @@
+{
+  "generated_at_utc": "2026-07-17T14:59:33.483355+00:00",
+  "software": {
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "scikit_learn": "1.6.1",
+    "matplotlib": "3.9.4",
+    "seaborn": "0.13.2"
+  },
+  "phase2": {
+    "target_profile": {
+      "count": 3000888,
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "median": 11.0,
+      "p75": 195.84725,
+      "p95": 1965.0,
+      "p99": 5507.0,
+      "max": 124717.0,
+      "mean": 357.77574911261894,
+      "std": 1101.9977213379996,
+      "skewness": 7.358757818882655,
+      "zero_count": 939130,
+      "zero_percentage": 31.3
+    },
+    "series_count": 1782,
+    "series_classes": {
+      "dense": 849,
+      "intermittent": 703,
+      "highly_intermittent": 177,
+      "all_zero": 53
+    },
+    "positive_days_per_series": {
+      "count": 1782,
+      "min": 0.0,
+      "p05": 67.05000000000001,
+      "p25": 835.25,
+      "median": 1168.0,
+      "p75": 1679.0,
+      "p95": 1679.0,
+      "p99": 1679.0,
+      "max": 1679.0,
+      "mean": 1156.9910213243547,
+      "std": 543.7412922012278,
+      "skewness": -0.7311900926757234,
+      "zero_count": 53,
+      "zero_percentage": 2.97
+    },
+    "zero_percentage_per_series": {
+      "count": 1782,
+      "min": 0.3,
+      "p05": 0.3,
+      "p25": 0.3,
+      "median": 30.64,
+      "p75": 50.405,
+      "p95": 96.01699999999998,
+      "p99": 100.0,
+      "max": 100.0,
+      "mean": 31.295937149270483,
+      "std": 32.28782671630753,
+      "skewness": 0.7312252656590601,
+      "zero_count": 0,
+      "zero_percentage": 0.0
+    },
+    "all_zero_series": 53,
+    "latest_first_positive_date": "2017-07-10",
+    "family_count": 33,
+    "store_count": 54,
+    "learnability_gate": "pass_with_segment_specific_strategies",
+    "implications": [
+      "Use a global/panel approach to share strength across 1,782 series.",
+      "Retain a zero baseline for all-zero series.",
+      "Evaluate intermittent and late-start series separately.",
+      "Preserve fractional targets and enforce nonnegative predictions."
+    ]
+  },
+  "phase3": {
+    "log_linear_trend_per_calendar_day": 0.0005962977848504254,
+    "acf": {
+      "1": 0.7661203554360476,
+      "7": 0.8461156771006745,
+      "14": 0.8216656657197605,
+      "16": 0.5085635351162074,
+      "28": 0.7834202238444249,
+      "30": 0.4890153069031938,
+      "91": 0.7389327384037722,
+      "182": 0.6985030076872709,
+      "365": 0.5796989618584076
+    },
+    "spectral_peaks": [
+      {
+        "period_days": 1688.0,
+        "power_share": 0.2831
+      },
+      {
+        "period_days": 7.0,
+        "power_share": 0.1068
+      },
+      {
+        "period_days": 844.0,
+        "power_share": 0.0554
+      },
+      {
+        "period_days": 562.67,
+        "power_share": 0.047
+      },
+      {
+        "period_days": 422.0,
+        "power_share": 0.022
+      },
+      {
+        "period_days": 241.14,
+        "power_share": 0.0216
+      },
+      {
+        "period_days": 3.5,
+        "power_share": 0.021
+      },
+      {
+        "period_days": 337.6,
+        "power_share": 0.0121
+      }
+    ],
+    "month_mean_sales": {
+      "Jan": 609304.20849452,
+      "Feb": 571895.2442250773,
+      "Mar": 627280.5622388322,
+      "Apr": 604454.1170496934,
+      "May": 609026.6904732516,
+      "Jun": 630111.3552790966,
+      "Jul": 666858.4560592026,
+      "Aug": 600520.696679718,
+      "Sep": 645613.9993382116,
+      "Oct": 645809.5093189541,
+      "Nov": 669464.9005186167,
+      "Dec": 808565.33970803
+    },
+    "weekday_mean_sales": {
+      "Mon": 617542.7130524549,
+      "Tue": 569926.0879220496,
+      "Wed": 593244.5534717645,
+      "Thu": 505269.20111454,
+      "Fri": 579574.3610847667,
+      "Sat": 772205.5939426619,
+      "Sun": 825218.1215793845
+    },
+    "payday_mean_sales": 645965.8944815054,
+    "non_payday_mean_sales": 636962.9611669558,
+    "payday_lift_percentage": 1.41,
+    "promoted_row_mean_sales": 1137.6937303133943,
+    "nonpromoted_row_mean_sales": 158.24668139364272,
+    "promotion_association_lift_percentage": 618.94,
+    "earthquake_pre_8w_mean_sales": 764910.3659512125,
+    "earthquake_post_8w_mean_sales": 828963.5134721553,
+    "earthquake_post_vs_pre_percentage": 8.37,
+    "candidate_outlier_dates": [
+      "2013-01-01",
+      "2014-01-01",
+      "2015-01-01",
+      "2016-01-01",
+      "2017-01-01"
+    ],
+    "max_absolute_cusum_candidate_date": "2015-05-29",
+    "gate": "pass_for_feature_and_validation_design",
+    "limitations": [
+      "Calendar, promotion, payday, oil, and earthquake effects are associative, not causal.",
+      "Aggregate patterns must be rechecked by family/store and out of sample.",
+      "Christmas closures remain missing/not-applicable and are excluded from rolling/statistical calculations.",
+      "Periodogram interpolation is diagnostic only and must not enter validation targets."
+    ]
+  }
+}

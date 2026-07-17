@@ -1,0 +1,421 @@
+{
+  "generated_at_utc": "2026-07-17T14:59:29.321881+00:00",
+  "source": "https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data",
+  "schemas": {
+    "train.csv": {
+      "observed": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "sales",
+        "onpromotion"
+      ],
+      "expected": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "sales",
+        "onpromotion"
+      ],
+      "exact_match": true
+    },
+    "test.csv": {
+      "observed": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "onpromotion"
+      ],
+      "expected": [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "onpromotion"
+      ],
+      "exact_match": true
+    },
+    "stores.csv": {
+      "observed": [
+        "store_nbr",
+        "city",
+        "state",
+        "type",
+        "cluster"
+      ],
+      "expected": [
+        "store_nbr",
+        "city",
+        "state",
+        "type",
+        "cluster"
+      ],
+      "exact_match": true
+    },
+    "transactions.csv": {
+      "observed": [
+        "date",
+        "store_nbr",
+        "transactions"
+      ],
+      "expected": [
+        "date",
+        "store_nbr",
+        "transactions"
+      ],
+      "exact_match": true
+    },
+    "holidays_events.csv": {
+      "observed": [
+        "date",
+        "type",
+        "locale",
+        "locale_name",
+        "description",
+        "transferred"
+      ],
+      "expected": [
+        "date",
+        "type",
+        "locale",
+        "locale_name",
+        "description",
+        "transferred"
+      ],
+      "exact_match": true
+    },
+    "oil.csv": {
+      "observed": [
+        "date",
+        "dcoilwtico"
+      ],
+      "expected": [
+        "date",
+        "dcoilwtico"
+      ],
+      "exact_match": true
+    },
+    "sample_submission.csv": {
+      "observed": [
+        "id",
+        "sales"
+      ],
+      "expected": [
+        "id",
+        "sales"
+      ],
+      "exact_match": true
+    }
+  },
+  "files": {
+    "train.csv": {
+      "rows": 3000888,
+      "columns": 6,
+      "size_bytes": 121800373,
+      "sha256": "99a1b7f4241821df10fa71f23abdd71c634f71f901e3cab1400c0f0c583f862c",
+      "missing": {
+        "id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "date": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "store_nbr": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "family": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "sales": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "onpromotion": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "test.csv": {
+      "rows": 28512,
+      "columns": 5,
+      "size_bytes": 1022269,
+      "sha256": "087ec1ecec76dbba9ea2adb48b8b2fd527c7c59adb82b0dfb9f6f82739400d26",
+      "missing": {
+        "id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "date": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "store_nbr": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "family": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "onpromotion": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "stores.csv": {
+      "rows": 54,
+      "columns": 5,
+      "size_bytes": 1387,
+      "sha256": "af503b2bce11d7906d249f81cc0598f10e2addcc9f6c59aa2d95c9f2652c296b",
+      "missing": {
+        "store_nbr": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "city": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "state": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "type": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "cluster": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "transactions.csv": {
+      "rows": 83488,
+      "columns": 3,
+      "size_bytes": 1552637,
+      "sha256": "e116384a6981af74932832436aa2f6a43121f77ca81accc44e3a5160158ca03c",
+      "missing": {
+        "date": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "store_nbr": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "transactions": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "holidays_events.csv": {
+      "rows": 350,
+      "columns": 6,
+      "size_bytes": 22309,
+      "sha256": "81a183d6c4d691b57f84a0fde6bbf734a5b3c36a74b97378bf33a592648e2999",
+      "missing": {
+        "date": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "type": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "locale": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "locale_name": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "description": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "transferred": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "oil.csv": {
+      "rows": 1218,
+      "columns": 2,
+      "size_bytes": 20580,
+      "sha256": "944b23b857580f9d804399346fd3ed69bffcb7facfd98c55fdb408b8d057cca7",
+      "missing": {
+        "date": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dcoilwtico": {
+          "count": 43,
+          "percentage": 3.5304
+        }
+      }
+    },
+    "sample_submission.csv": {
+      "rows": 28512,
+      "columns": 2,
+      "size_bytes": 342153,
+      "sha256": "17505ec561d9bc64a3c10c3eb00474becf162d9053cebf014a58a6c82ed530c4",
+      "missing": {
+        "id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "sales": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    }
+  },
+  "train": {
+    "date_min": "2013-01-01",
+    "date_max": "2017-08-15",
+    "calendar_span_days": 1688,
+    "observed_dates": 1684,
+    "absent_calendar_dates": [
+      "2013-12-25",
+      "2014-12-25",
+      "2015-12-25",
+      "2016-12-25"
+    ],
+    "stores": 54,
+    "families": 33,
+    "series": 1782,
+    "rows_per_series_min": 1684,
+    "rows_per_series_max": 1684,
+    "daily_grid_rows_min": 1782,
+    "daily_grid_rows_max": 1782,
+    "duplicate_id": 0,
+    "duplicate_key": 0,
+    "id_contiguous": true,
+    "negative_sales": 0,
+    "zero_sales": 939130,
+    "zero_sales_percentage": 31.3,
+    "fractional_positive_sales": 462113,
+    "negative_onpromotion": 0
+  },
+  "test": {
+    "date_min": "2017-08-16",
+    "date_max": "2017-08-31",
+    "dates": 16,
+    "rows": 28512,
+    "duplicate_id": 0,
+    "duplicate_key": 0,
+    "starts_day_after_train": true,
+    "train_test_id_overlap": 0,
+    "train_test_key_overlap": 0
+  },
+  "joins": {
+    "unmapped_train_stores": [],
+    "unmapped_test_stores": [],
+    "duplicate_store_keys": 0,
+    "submission_ids_equal_test": true
+  },
+  "auxiliary": {
+    "transaction_duplicate_keys": 0,
+    "transaction_train_dates_without_records": [
+      "2016-01-01",
+      "2016-01-03"
+    ],
+    "transaction_store_date_coverage_percentage": 91.81,
+    "oil_explicit_missing": 43,
+    "oil_explicit_missing_percentage": 3.53,
+    "oil_calendar_missing_percentage": 31.04,
+    "holiday_exact_duplicates": 0,
+    "holiday_same_date_rows": 69,
+    "christmas_absences_are_national_holidays": true
+  },
+  "availability": [
+    {
+      "field": "train.sales",
+      "event_time": "train.date",
+      "available_to_model_time": "after sales day",
+      "classification": "target / observed-past",
+      "test_available": "no",
+      "rule": "lags and shifted rolling features only"
+    },
+    {
+      "field": "train/test.onpromotion",
+      "event_time": "row date",
+      "available_to_model_time": "before forecast origin for test",
+      "classification": "known-future",
+      "test_available": "yes",
+      "rule": "safe for matching date/store/family"
+    },
+    {
+      "field": "stores.*",
+      "event_time": "static",
+      "available_to_model_time": "before forecast origin",
+      "classification": "static",
+      "test_available": "yes",
+      "rule": "safe after validated store_nbr join"
+    },
+    {
+      "field": "holidays_events.*",
+      "event_time": "holiday date",
+      "available_to_model_time": "calendar-known",
+      "classification": "known-future calendar",
+      "test_available": "yes",
+      "rule": "resolve transferred/local/regional/national scope before joining"
+    },
+    {
+      "field": "oil.dcoilwtico",
+      "event_time": "oil date",
+      "available_to_model_time": "publication time unknown",
+      "classification": "observed-past / conditionally known",
+      "test_available": "partial",
+      "rule": "use origin-safe forward fill or scenario; never backward fill from future"
+    },
+    {
+      "field": "transactions.transactions",
+      "event_time": "transaction date",
+      "available_to_model_time": "after store day closes",
+      "classification": "observed-past",
+      "test_available": "no",
+      "rule": "lags and shifted rolling features only"
+    },
+    {
+      "field": "calendar/payday",
+      "event_time": "row date",
+      "available_to_model_time": "calendar-known",
+      "classification": "known-future derived",
+      "test_available": "yes",
+      "rule": "15th and month-end flags are safe"
+    },
+    {
+      "field": "earthquake regime",
+      "event_time": "2016-04-16 onward",
+      "available_to_model_time": "historical event",
+      "classification": "observed intervention",
+      "test_available": "derived",
+      "rule": "use for historical regime diagnostics; do not imply future earthquakes"
+    }
+  ],
+  "gate": {
+    "status": "pass_with_documented_limitations",
+    "limitations": [
+      "Four national Christmas closure dates are absent and must remain not-applicable rather than silently zero-filled.",
+      "Transactions are realized same-day and unavailable for the test horizon; contemporaneous use would leak.",
+      "Oil publication timing is absent; only forecast-origin-safe filling/scenarios are allowed.",
+      "Holiday rows sharing dates may reflect different scopes/events and cannot be blindly deduplicated.",
+      "Competition access terms govern educational use; unrestricted redistribution is not assumed."
+    ]
+  }
+}
