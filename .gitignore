@@ -4,3 +4,4 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 data/raw/
+data/processed/v1/phase6/*.csv

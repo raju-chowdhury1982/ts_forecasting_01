@@ -1,0 +1,119 @@
+{
+  "catalog_version": "1.0",
+  "selection_date": "2026-07-18",
+  "forecast_horizon_days": 16,
+  "primary_metric": "RMSLE",
+  "common_evaluation_contract": "chronological rolling-origin, 16-day horizon, untouched sales scoring target",
+  "retained": [
+    {
+      "candidate_id": "zero_fallback_v1",
+      "family": "constant zero fallback",
+      "role": "segment fallback",
+      "segments": ["all_zero"],
+      "information_contract": "past_target_classification_only",
+      "target_representation": "identity",
+      "output_constraint": "nonnegative",
+      "evidence": ["53 all-zero series", "zero-heavy target", "RMSLE-compatible exact zero prediction"],
+      "assumptions": ["series classified using training history only"],
+      "compute_tier": "minimal",
+      "phase8_required": true
+    },
+    {
+      "candidate_id": "seasonal_naive_7_recursive_v1",
+      "family": "weekly seasonal naive",
+      "role": "required baseline",
+      "segments": ["all"],
+      "information_contract": "recursive_target_only; each forecast uses the most recent observed or previously forecast lag-7 value",
+      "target_representation": "identity",
+      "output_constraint": "nonnegative",
+      "evidence": ["stable weekday partial R-squared 0.253 full and 0.261 recent", "strong lag-7 autocorrelation", "Phase 4 baseline decision"],
+      "assumptions": ["weekly pattern persists over the 16-day rollout"],
+      "compute_tier": "minimal",
+      "phase8_required": true
+    },
+    {
+      "candidate_id": "seasonal_median_28_recursive_v1",
+      "family": "robust weekly seasonal median",
+      "role": "robust baseline",
+      "segments": ["all"],
+      "information_contract": "recursive_target_only; weekday median uses the four latest origin-available weekly observations",
+      "target_representation": "identity",
+      "output_constraint": "nonnegative",
+      "evidence": ["weekly dependence", "valid extreme event days", "right-skewed target"],
+      "assumptions": ["recent four-week weekday level is locally representative"],
+      "compute_tier": "minimal",
+      "phase8_required": true
+    },
+    {
+      "candidate_id": "tsb_intermittent_v1",
+      "family": "TSB intermittent-demand smoother",
+      "role": "segment challenger",
+      "segments": ["highly_intermittent", "intermittent"],
+      "information_contract": "origin_history_only with recursive multi-step probability decay",
+      "target_representation": "identity",
+      "output_constraint": "nonnegative",
+      "evidence": ["880 intermittent or highly intermittent series", "observed zeros are meaningful", "pooled model may overforecast sparse demand"],
+      "assumptions": ["occurrence probability and positive-demand size evolve smoothly"],
+      "compute_tier": "low",
+      "phase8_required": false
+    },
+    {
+      "candidate_id": "global_ridge_log1p_v1",
+      "family": "global regularized linear regression",
+      "role": "interpretable global challenger",
+      "segments": ["all"],
+      "information_contract": "phase6_direct_multi_output_16_day",
+      "target_representation": "log1p",
+      "output_constraint": "expm1 then clip at zero",
+      "evidence": ["1,782 related series favor pooling", "known-future promotions/calendar", "right-skew and multiplicative variance", "direct-safe Phase 6 feature matrix"],
+      "assumptions": ["additive linear effects on log1p scale are adequate after encoding", "preprocessing is fit inside each fold"],
+      "compute_tier": "moderate",
+      "phase8_required": false
+    },
+    {
+      "candidate_id": "global_histgb_poisson_v1",
+      "family": "global histogram gradient boosting with Poisson loss",
+      "role": "nonlinear global challenger",
+      "segments": ["all"],
+      "information_contract": "phase6_direct_multi_output_16_day",
+      "target_representation": "identity_nonnegative",
+      "output_constraint": "Poisson mean is nonnegative",
+      "evidence": ["nonlinear promotion/calendar associations", "heterogeneous store-family effects", "nonnegative skewed target", "direct-safe Phase 6 feature matrix"],
+      "assumptions": ["conditional mean can be learned from pooled encoded features", "Poisson variance is a working loss rather than a literal count assumption because sales may be fractional"],
+      "compute_tier": "moderate",
+      "phase8_required": false
+    }
+  ],
+  "rejected_or_deferred": [
+    {
+      "family": "separate ARIMA/SARIMA/ETS per series",
+      "status": "rejected_for_initial_catalog",
+      "reason": "1,782 heterogeneous series include 880 intermittent and 53 all-zero series; per-series identification/tuning is expensive and unstable",
+      "reconsider_if": "global candidates fail dense high-value series and a bounded representative-segment trial shows stable gains"
+    },
+    {
+      "family": "VAR/VECM/dynamic factor",
+      "status": "rejected",
+      "reason": "the 1,782-dimensional panel is too large and Phase 4 established no decision-linked cointegration system",
+      "reconsider_if": "a low-dimensional theoretically justified aggregate system is defined"
+    },
+    {
+      "family": "zero-inflated or hurdle probabilistic model",
+      "status": "deferred",
+      "reason": "potentially relevant but adds occurrence/severity pipelines before simpler TSB and global challengers are benchmarked",
+      "reconsider_if": "intermittent-segment RMSLE remains materially worse than seasonal and TSB baselines"
+    },
+    {
+      "family": "deep learning or pretrained foundation model",
+      "status": "rejected_for_initial_catalog",
+      "reason": "no evidence yet that added compute and operational complexity beat compact global models on this fixed horizon",
+      "reconsider_if": "validated compact candidates plateau and a resource-bounded trial is justified"
+    },
+    {
+      "family": "ensemble",
+      "status": "deferred",
+      "reason": "out-of-sample component errors do not yet exist, so diversity and incremental value cannot be established",
+      "reconsider_if": "at least two retained candidates have complementary rolling-origin residuals"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # Store Sales Forecasting — Implementation Plan
 
-Last updated: 2026-07-17
+Last updated: 2026-07-18
 
 ## Objective
 
-Forecast daily sales for every Store × Product Family combination for the 16-day test window, using leakage-safe chronological validation and the known-future information available in the competition data. This sprint covers Phases 0–3.
+Forecast daily sales for every Store × Product Family combination for the 16-day test window, using leakage-safe chronological validation and the known-future information available in the competition data. This sprint covers Phases 0–7.
 
 ## Status legend
 
@@ -50,6 +50,42 @@ Forecast daily sales for every Store × Product Family combination for the 16-da
 | P3.3 | Screen outliers, earthquake regime, and structural change | completed | Candidate anomalies/regimes are retained and documented |
 | P3.4 | Evaluate temporal evidence gate | completed | Gate passes for later baseline, feature, and validation design |
 
+## Phase 4 — Test assumptions and hypotheses
+
+| ID | Task | Status | Acceptance check |
+|---|---|---|---|
+| P4.1 | Define decision-linked tests and samples | completed | Every test has an action, null/alternative, prerequisites, window, and sensitivity plan |
+| P4.2 | Test transformation and seasonal-dependence assumptions | completed | Stationarity and weekly-seasonality evidence is saved for levels and candidate transformations |
+| P4.3 | Test prespecified structural/regime changes | completed | Earthquake and candidate historical break evidence includes practical magnitude and sensitivity checks |
+| P4.4 | Evaluate Phase 4 evidence gate | completed | Decisions, limitations, automated checks, and saved machine/human-readable evidence agree |
+
+## Phase 5 — Design transformations
+
+| ID | Task | Status | Acceptance check |
+|---|---|---|---|
+| P5.1 | Define target transformation candidates and invariants | completed | Untouched scoring target, nonnegativity, fold fitting, and invertibility contracts are explicit |
+| P5.2 | Implement reversible target transforms | completed | Log1p, first-difference, and lag-7 difference round-trip on synthetic cases with saved metadata |
+| P5.3 | Define missing, outlier, scaling, and aggregation policies | completed | No silent imputation/clipping/deletion and model-specific policies are recorded |
+| P5.4 | Evaluate transformation design gate | completed | Automated checks and saved evidence support Phase 6/7 use |
+
+## Phase 6 — Engineer forecast-origin-safe features
+
+| ID | Task | Status | Acceptance check |
+|---|---|---|---|
+| P6.1 | Define the 16-day batch feature availability contract | completed | Known-future, static, and past-only features have explicit cutoff rules |
+| P6.2 | Implement reusable panel feature builder | completed | Direct-safe sales/transaction/oil lags, shifted rolling values, calendar, promotions, scoped holidays, and store metadata are generated |
+| P6.3 | Add leakage and temporal alignment tests | completed | Synthetic tests prove future target changes cannot alter features and scoped joins align correctly |
+| P6.4 | Materialize validation/test feature evidence and evaluate gate | completed | Feature manifests, null diagnostics, reports, and gate decision are saved without using test targets |
+
+## Phase 7 — Select candidate model families
+
+| ID | Task | Status | Acceptance check |
+|---|---|---|---|
+| P7.1 | Define evidence-linked inclusion criteria | completed | Every retained family traces to Phase 2–6 evidence and the common information contract |
+| P7.2 | Specify candidate and fallback configurations | completed | Baselines, global linear/tree, and intermittent candidates have transformations, segments, constraints, and compute bounds |
+| P7.3 | Record rejected/deferred model families | completed | Exclusions name the violated assumption, missing evidence, or compute/complexity reason and reconsideration trigger |
+| P7.4 | Validate catalog and evaluate candidate gate | completed | Automated schema/contract checks and saved machine/human-readable evidence agree |
+
 ## Constraints
 
 - Files under `data/raw/store_sales/` are immutable.
@@ -63,4 +99,4 @@ Forecast daily sales for every Store × Product Family combination for the 16-da
 
 ## Next action
 
-Begin Phase 4 by selecting only tests whose outcomes change transformation, feature, validation, or model-family decisions; preserve the final competition test window untouched.
+Begin Phase 8 by implementing and hand-verifying zero, recursive lag-7 seasonal-naive, and robust four-week weekday-median baselines under shared 16-day rolling origins.
