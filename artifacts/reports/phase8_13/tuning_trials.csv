@@ -1,0 +1,9 @@
+model,params,mean_rmsle,std_rmsle,runtime_seconds,status
+global_ridge_log1p_v1,"{""alpha"": 1.0}",0.7878073279286835,0.034742289921059544,4.977047708000002,frozen_exploratory_selection
+global_ridge_log1p_v1,"{""alpha"": 10.0}",0.7878978791568609,0.03471835960722286,5.0387352499999984,exploratory
+global_ridge_log1p_v1,"{""alpha"": 100.0}",0.7889060121138933,0.0344737496962631,4.8367723750000025,exploratory
+global_histgb_poisson_v1,"{""learning_rate"": 0.08, ""max_leaf_nodes"": 31, ""max_iter"": 60, ""l2_regularization"": 1.0}",0.8708663807294437,0.000832518021926465,10.777158666999995,frozen_exploratory_selection
+global_histgb_poisson_v1,"{""learning_rate"": 0.05, ""max_leaf_nodes"": 63, ""max_iter"": 80, ""l2_regularization"": 5.0}",1.1150561562555077,0.012182426974296168,13.614937458,exploratory
+tsb_intermittent_v1,"{""alpha"": 0.1, ""beta"": 0.1}",0.504628015133022,0.009547888483118716,6.908687291999996,frozen_exploratory_selection
+tsb_intermittent_v1,"{""alpha"": 0.2, ""beta"": 0.2}",0.50469326674243,0.024128668567999167,6.892927667000038,exploratory
+tsb_intermittent_v1,"{""alpha"": 0.3, ""beta"": 0.1}",0.5115458100174282,0.026879019526253763,7.113657000000018,exploratory

@@ -224,6 +224,36 @@ Training covers 2013-01-01 through 2017-08-15 on 1,684 observed dates. Test begi
 - **Next action and trigger:** Implement and hand-verify required baselines in Phase 8, then compare all challengers under the same 16-day folds and segment metrics.
 - **Artifacts/code:** `configs/model_candidates.json`, `src/models/select_candidates.py`, `tests/test_select_candidates.py`, `artifacts/reports/phase7/`.
 
+### DEC-0009
+
+- **Date and phase:** 2026-07-18, Phases 8–10
+- **Question:** Which baseline and candidate configurations merit common exploratory backtesting?
+- **Evidence:** Hand-calculated tests verify zero, recursive lag-7, four-week weekday-median, and TSB behavior. Bounded tuning on 2017-04-30 and 2017-05-31 selects Ridge alpha 1, HistGradientBoosting learning rate 0.08/31 leaves/60 iterations/L2 1, and TSB alpha=beta=0.1. All eight trials and runtimes are retained.
+- **Assumptions and limitations:** Tuning origins are exploratory and later included in descriptive backtest summaries; they are not confirmatory evidence. The global candidates use a compact Phase 6-safe feature subset and a 365-day training window.
+- **Decision:** Freeze the above exploratory configurations for four-origin comparison. Preserve the 2017-07-30 origin and competition test untouched.
+- **Next action and trigger:** Diagnose all candidates by fold, horizon, and series class before making a provisional recommendation.
+- **Artifacts/code:** `configs/experiments_phase8_13.json`, `src/models/baselines.py`, `src/evaluation/backtest_models.py`, `tests/test_baselines.py`, `artifacts/reports/phase8_13/tuning_trials.csv`.
+
+### DEC-0010
+
+- **Date and phase:** 2026-07-18, Phases 11–12
+- **Question:** Which candidate has a stable, practically meaningful advantage under realistic exploratory origins?
+- **Evidence:** Across four 16-day origins, mean RMSLE is TSB 0.50515, weekday median 0.54038, lag-7 seasonal naive 0.56908, global Ridge 0.77797, global Poisson boosting 0.88026, and zero 4.43015. TSB improves over lag-7 by 10.48%–14.50% in every fold and averages 12.65%, exceeding the prespecified 2% threshold.
+- **Assumptions and limitations:** TSB was initially scoped as an intermittent challenger; its strong dense-series result is exploratory scope-expansion evidence, not a final selection. Aggregate unit bias is -32.36, and exceptional Grocery I/Beverages peaks remain materially underforecast.
+- **Decision:** Carry TSB (alpha=beta=0.1) as the provisional overall challenger. Keep weekday median as the strongest seasonal fallback and zero for all-zero series. Reject the current compact global Ridge/boosting specifications from Phase 14 confirmation unless materially redesigned.
+- **Next action and trigger:** Address residual weekly dependence before freezing the one-shot confirmatory rule.
+- **Artifacts/code:** `artifacts/reports/phase8_13/metrics_by_fold_horizon_segment.csv`, local ignored row-level predictions, `experiments/registry.csv`.
+
+### DEC-0011
+
+- **Date and phase:** 2026-07-18, Phase 13
+- **Question:** Is the provisional TSB result diagnostically adequate and robust enough for confirmation?
+- **Evidence:** TSB has no negative forecasts and RMSLE 0.47640/0.44696/0.56572 for dense/highly-intermittent/intermittent series, but aggregate residual Ljung–Box rejects no autocorrelation at lag 1 (p=0.00233) and lag 7 (p=4.74e-09). Horizon RMSLE ranges from 0.45949 to 0.59693. Global-model stress tests show strong sensitivity to missing lags, and Ridge mean predictions fall 34.07% when promotions are removed. OOS permutation importance and Ridge coefficients are saved as associative evidence.
+- **Assumptions and limitations:** Stress tests are predictive perturbations, not causal interventions. The four origins do not cover every event regime, and the reserved origin remains unopened.
+- **Decision:** Pass the exploratory performance gate **with residual-dependence risk**. Do not call TSB selected or production-ready. Phase 14 must prespecify either a weekly adjustment/router or explicit acceptance criterion before opening the reserved origin.
+- **Next action and trigger:** Freeze the confirmatory comparison and practical threshold, then use 2017-07-30 exactly once.
+- **Artifacts/code:** `artifacts/reports/phase8_13/phase8_13_report.json` and `.md`, `metrics_by_fold_horizon_segment.csv`.
+
 ## 8. Transformations and feature availability
 
 No target imputation, rounding, clipping, or outlier deletion is approved. Fractional sales, observed zeros, and valid extremes are preserved. Christmas closures remain not-applicable. Identity, log1p, first difference, and lag-7 difference are reversible candidates with per-series inversion metadata; transformations, scaling, and model-specific missing handling must be fitted inside folds, and metrics always use untouched original sales.
@@ -241,23 +271,25 @@ Saved evidence:
 
 ## 9. Validation and backtesting design
 
-Chronological rolling-origin validation is mandatory. Fold horizon must match the 16-day test horizon. Folds must cover distinct recent regimes because the Phase 4 omnibus stability test rejects constant parameters; the final competition test window remains untouched.
+Chronological rolling-origin validation is mandatory. Phase 8–13 uses four 16-day exploratory origins (2017-03-31, 2017-04-30, 2017-05-31, and 2017-06-30), a 365-day training window, and original-unit RMSLE. The 2017-07-30 origin is reserved for one confirmatory comparison; the competition test remains untouched. Tuning uses only designated exploratory origins and cannot claim confirmatory independence.
 
 ## 10. Baselines
 
-A lag-7 seasonal-naive baseline is required by stable full-history and recent-window weekly evidence. Phase 7 also retains a zero fallback for all-zero series and a robust four-week weekday-median baseline. Implementations and hand-calculated verification begin in Phase 8.
+Zero, recursive lag-7 seasonal naive, and four-week same-weekday median baselines are implemented and hand-verified. Mean exploratory RMSLE is 4.43015, 0.56908, and 0.54038 respectively. Zero remains a segment fallback only; weekday median is the strongest seasonal fallback.
 
 ## 11. Experiment registry and model comparisons
 
-No experiments run.
+`experiments/registry.csv` records the retained exploratory run, configuration hash, seed, 365-day window, four 16-day origins, feature set, hyperparameters, RMSLE, runtime, and artifact paths. All bounded tuning trials are in `artifacts/reports/phase8_13/tuning_trials.csv`; fold/horizon/segment metrics are in `metrics_by_fold_horizon_segment.csv`.
+
+Overall mean RMSLE ranks TSB 0.50515, weekday median 0.54038, lag-7 seasonal naive 0.56908, Ridge 0.77797, Poisson boosting 0.88026, and zero 4.43015. TSB beats lag-7 by 12.65% on average and by at least 10.48% in each exploratory fold.
 
 ## 12. Residual, interval, subgroup, and stability diagnostics
 
-Not started.
+The provisional TSB challenger has no nonnegative-constraint violations and is strongest on highly intermittent series (mean RMSLE 0.44696); intermittent series remain weakest (0.56572). It underpredicts by 32.36 sales units per row on average and misses exceptional Grocery I/Beverages peaks. Aggregate daily residuals retain lag-1 and lag-7 dependence (Ljung–Box p=0.00233 and 4.74e-09), so the diagnostic gate does not fully pass. This phase covers point forecasts only; interval metrics are not applicable yet.
 
 ## 13. Selected model and rejected alternatives
 
-No model is selected. The Phase 7 retained catalog contains zero fallback, recursive lag-7 seasonal naive, robust four-week weekday median, TSB intermittent smoothing, global log1p ridge, and global histogram gradient boosting with Poisson loss. Separate per-series ARIMA/SARIMA/ETS, VAR/VECM/dynamic factor, and deep/foundation models are rejected from the initial catalog; hurdle models and ensembles are deferred with explicit reconsideration triggers in `configs/model_candidates.json`.
+No final model is selected. TSB with alpha=beta=0.1 is the exploratory recommendation, with weekday median as fallback and zero for all-zero series. The compact Ridge and Poisson-boosting specifications are rejected from confirmation because they materially trail both seasonal baselines. Ridge coefficient rankings and boosting permutation importance are associative; promotion and missing-lag perturbations expose substantial sensitivity. Residual weekly dependence must be addressed or explicitly accepted before confirmation.
 
 ## 14. Final forecast and business interpretation
 
@@ -277,6 +309,8 @@ Not started.
 - Promotion, payday, oil, and event effects are associative until chronological validation establishes predictive value.
 - The direct batch contract excludes recent target lags 1–15; any later recursive candidate must be labeled and tested under its own realistic rollout path.
 - Differenced forecasts may accumulate inversion error and remain candidates rather than defaults.
+- TSB's exploratory overall scope extends beyond its Phase 7 intermittent-only role and therefore requires explicit confirmatory approval.
+- Significant lag-7 residual dependence and underforecast extreme high-value sales remain unresolved.
 
 ### Change history
 
@@ -287,3 +321,4 @@ Not started.
 | 2026-07-18 | Completed decision-linked Phase 4 tests, saved diagnostics, added automated checks, and recorded DEC-0005. |
 | 2026-07-18 | Completed reversible Phase 5 transformations and leakage-safe Phase 6 feature construction; recorded DEC-0006–DEC-0007. |
 | 2026-07-18 | Completed Phase 7 candidate-family selection and automated catalog validation; recorded DEC-0008. |
+| 2026-07-18 | Completed exploratory Phases 8–13 baselines, tuning, training, diagnostics, backtesting, interpretation, and stress testing; recorded DEC-0009–DEC-0011. |

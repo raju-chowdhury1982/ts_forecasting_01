@@ -49,11 +49,11 @@
       "family": "TSB intermittent-demand smoother",
       "role": "segment challenger",
       "segments": ["highly_intermittent", "intermittent"],
-      "information_contract": "origin_history_only with recursive multi-step probability decay",
+      "information_contract": "origin_history_only with constant multi-step expected demand",
       "target_representation": "identity",
       "output_constraint": "nonnegative",
       "evidence": ["880 intermittent or highly intermittent series", "observed zeros are meaningful", "pooled model may overforecast sparse demand"],
-      "assumptions": ["occurrence probability and positive-demand size evolve smoothly"],
+      "assumptions": ["occurrence probability and positive-demand size evolve smoothly", "without future observations the multi-step expected demand remains constant"],
       "compute_tier": "low",
       "phase8_required": false
     },
