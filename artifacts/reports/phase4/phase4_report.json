@@ -1,0 +1,207 @@
+{
+  "generated_at_utc": "2026-07-18T04:20:56.267615+00:00",
+  "software": {
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "statsmodels": "0.14.4",
+    "matplotlib": "3.9.4"
+  },
+  "sample": {
+    "grain": "aggregate observed daily total sales",
+    "start": "2013-01-01",
+    "end": "2017-08-15",
+    "n": 1684,
+    "excluded_missing_christmas_dates": 4,
+    "final_competition_test_used": false
+  },
+  "alpha": 0.05,
+  "stationarity": {
+    "decision_if_level_nonstationary": "Compare fold-fitted differencing/detrending and structural models; do not require stationary raw targets for every candidate.",
+    "tests": {
+      "log1p_level": {
+        "label": "log1p aggregate daily sales",
+        "n": 1684,
+        "adf": {
+          "null": "unit root",
+          "alternative": "trend stationary",
+          "regression": "constant_and_trend",
+          "autolag": "AIC",
+          "used_lag": 24,
+          "statistic": -5.1819602327547996,
+          "p_value": 9.471182222118684e-05,
+          "reject_at_0_05": true
+        },
+        "kpss": {
+          "null": "trend stationary",
+          "alternative": "unit root",
+          "regression": "constant_and_trend",
+          "bandwidth": "auto",
+          "used_lags": 11,
+          "statistic": 0.6340569904582607,
+          "p_value": 0.01,
+          "reject_at_0_05": true
+        },
+        "joint_conclusion": "conflicting_or_inconclusive"
+      },
+      "first_difference": {
+        "label": "first difference of log1p aggregate daily sales",
+        "n": 1683,
+        "adf": {
+          "null": "unit root",
+          "alternative": "trend stationary",
+          "regression": "constant_and_trend",
+          "autolag": "AIC",
+          "used_lag": 25,
+          "statistic": -11.124805315106954,
+          "p_value": 1.2951272042191915e-17,
+          "reject_at_0_05": true
+        },
+        "kpss": {
+          "null": "trend stationary",
+          "alternative": "unit root",
+          "regression": "constant_and_trend",
+          "bandwidth": "auto",
+          "used_lags": 85,
+          "statistic": 0.11449512004806389,
+          "p_value": 0.1,
+          "reject_at_0_05": false
+        },
+        "joint_conclusion": "consistent_with_trend_stationarity"
+      },
+      "seasonal_difference_7": {
+        "label": "lag-7 difference of log1p aggregate daily sales",
+        "n": 1677,
+        "adf": {
+          "null": "unit root",
+          "alternative": "trend stationary",
+          "regression": "constant_and_trend",
+          "autolag": "AIC",
+          "used_lag": 20,
+          "statistic": -12.739504950297553,
+          "p_value": 3.00920941966747e-20,
+          "reject_at_0_05": true
+        },
+        "kpss": {
+          "null": "trend stationary",
+          "alternative": "unit root",
+          "regression": "constant_and_trend",
+          "bandwidth": "auto",
+          "used_lags": 12,
+          "statistic": 0.013061911982643505,
+          "p_value": 0.1,
+          "reject_at_0_05": false
+        },
+        "joint_conclusion": "consistent_with_trend_stationarity"
+      }
+    }
+  },
+  "weekly_seasonality": {
+    "decision_if_stable": "Require lag-7 seasonal naive baseline and carry weekday/weekly structure into candidate models.",
+    "full_history": {
+      "null": "weekday indicators jointly add no signal beyond a linear trend",
+      "alternative": "at least one weekday indicator adds signal",
+      "n": 1684,
+      "f_statistic": 94.39376485740004,
+      "df_num": 6,
+      "df_den": 1676,
+      "p_value": 2.5408732022321033e-102,
+      "partial_r_squared": 0.2525740448428113,
+      "reject_at_0_05": true
+    },
+    "recent_730_observations_sensitivity": {
+      "null": "weekday indicators jointly add no signal beyond a linear trend",
+      "alternative": "at least one weekday indicator adds signal",
+      "n": 730,
+      "f_statistic": 42.54001787725503,
+      "df_num": 6,
+      "df_den": 722,
+      "p_value": 1.5839175607242256e-44,
+      "partial_r_squared": 0.2611846416928733,
+      "reject_at_0_05": true
+    },
+    "stable": true
+  },
+  "structural_change": {
+    "earthquake_null": "no local level shift at 2016-04-16 after trend and weekday adjustment",
+    "earthquake_alternative": "a local level shift exists",
+    "earthquake_primary": {
+      "window_days_each_side": 56,
+      "start": "2016-02-20",
+      "end": "2016-06-10",
+      "n": 112,
+      "coefficient_log_points": 0.20109822620794526,
+      "estimated_level_change_percentage": 22.274487151677544,
+      "hac_standard_error": 0.10915455292190092,
+      "p_value": 0.0654275386590534,
+      "reject_no_level_change_at_0_05": false
+    },
+    "earthquake_sensitivity": [
+      {
+        "window_days_each_side": 56,
+        "start": "2016-02-20",
+        "end": "2016-06-10",
+        "n": 112,
+        "coefficient_log_points": 0.20109822620794526,
+        "estimated_level_change_percentage": 22.274487151677544,
+        "hac_standard_error": 0.10915455292190092,
+        "p_value": 0.0654275386590534,
+        "reject_no_level_change_at_0_05": false
+      },
+      {
+        "window_days_each_side": 84,
+        "start": "2016-01-23",
+        "end": "2016-07-08",
+        "n": 168,
+        "coefficient_log_points": 0.14906792890969123,
+        "estimated_level_change_percentage": 16.075183513767925,
+        "hac_standard_error": 0.08786363841551595,
+        "p_value": 0.0897755827826345,
+        "reject_no_level_change_at_0_05": false
+      },
+      {
+        "window_days_each_side": 112,
+        "start": "2015-12-26",
+        "end": "2016-08-05",
+        "n": 224,
+        "coefficient_log_points": 0.09467487926112306,
+        "estimated_level_change_percentage": 9.93013913392058,
+        "hac_standard_error": 0.0857891430020537,
+        "p_value": 0.2697769045799019,
+        "reject_no_level_change_at_0_05": false
+      }
+    ],
+    "earthquake_stable_positive_shift": false,
+    "omnibus_cusum": {
+      "null": "parameters are stable over the sample",
+      "alternative": "one or more parameters change",
+      "model": "log_sales_on_linear_trend_and_weekday",
+      "statistic": 2.4739806050165405,
+      "p_value": 9.655210043408502e-06,
+      "critical_values": {
+        "1": 1.63,
+        "5": 1.36,
+        "10": 1.22
+      },
+      "reject_at_0_05": true,
+      "note": "Omnibus diagnostic; the Phase 3 CUSUM maximum is exploratory and is not treated as a prespecified break."
+    },
+    "exploratory_candidate_break_date": "2015-05-29",
+    "decision_if_change_evidence": "Retain earthquake/regime indicators and include pre/post-regime validation coverage; prove predictive value by chronological ablation."
+  },
+  "deferred_tests": [
+    "Residual autocorrelation and heteroscedasticity tests require fitted baseline/model residuals and are deferred to model diagnostics.",
+    "Residual normality is not required for RMSLE point forecasting and is not tested here.",
+    "Cointegration and Granger tests have no Phase 4 decision-linked multivariate system and are not run.",
+    "Mass per-series tests are avoided to prevent low-value multiple-testing and cross-series dependence problems."
+  ],
+  "gate": {
+    "status": "pass_for_transformation_baseline_and_validation_design",
+    "decisions": {
+      "compare_transformed_or_structural_candidates": true,
+      "require_weekly_seasonal_baseline": true,
+      "retain_earthquake_regime_candidate": false,
+      "use_regime_stratified_backtests": true
+    }
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "generated_at_utc": "2026-07-18T16:04:14.639847+00:00",
+  "software": {
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "scikit_learn": "1.6.1"
+  },
+  "config_hash": "f38ec47de8fe2c48391c8639c7d8f9d12d4360a1d5bdb31b9ff2b45336a3e34c",
+  "seed": 20260718,
+  "exploratory_origins": [
+    "2017-03-31",
+    "2017-04-30",
+    "2017-05-31",
+    "2017-06-30"
+  ],
+  "reserved_confirmatory_origin": "2017-07-30",
+  "competition_test_used": false,
+  "reserved_origin_used": false,
+  "frozen_hyperparameters": {
+    "global_ridge_log1p_v1": {
+      "alpha": 1.0
+    },
+    "global_histgb_poisson_v1": {
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 31,
+      "max_iter": 60,
+      "l2_regularization": 1.0
+    },
+    "tsb_intermittent_v1": {
+      "alpha": 0.1,
+      "beta": 0.1
+    }
+  },
+  "tuning_trials": [
+    {
+      "model": "global_ridge_log1p_v1",
+      "params": {
+        "alpha": 1.0
+      },
+      "mean_rmsle": 0.7878073279286835,
+      "std_rmsle": 0.034742289921059544,
+      "runtime_seconds": 4.977047708000002,
+      "status": "frozen_exploratory_selection"
+    },
+    {
+      "model": "global_ridge_log1p_v1",
+      "params": {
+        "alpha": 10.0
+      },
+      "mean_rmsle": 0.7878978791568609,
+      "std_rmsle": 0.03471835960722286,
+      "runtime_seconds": 5.0387352499999984,
+      "status": "exploratory"
+    },
+    {
+      "model": "global_ridge_log1p_v1",
+      "params": {
+        "alpha": 100.0
+      },
+      "mean_rmsle": 0.7889060121138933,
+      "std_rmsle": 0.0344737496962631,
+      "runtime_seconds": 4.8367723750000025,
+      "status": "exploratory"
+    },
+    {
+      "model": "global_histgb_poisson_v1",
+      "params": {
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 31,
+        "max_iter": 60,
+        "l2_regularization": 1.0
+      },
+      "mean_rmsle": 0.8708663807294437,
+      "std_rmsle": 0.000832518021926465,
+      "runtime_seconds": 10.777158666999995,
+      "status": "frozen_exploratory_selection"
+    },
+    {
+      "model": "global_histgb_poisson_v1",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "max_iter": 80,
+        "l2_regularization": 5.0
+      },
+      "mean_rmsle": 1.1150561562555077,
+      "std_rmsle": 0.012182426974296168,
+      "runtime_seconds": 13.614937458,
+      "status": "exploratory"
+    },
+    {
+      "model": "tsb_intermittent_v1",
+      "params": {
+        "alpha": 0.1,
+        "beta": 0.1
+      },
+      "mean_rmsle": 0.504628015133022,
+      "std_rmsle": 0.009547888483118716,
+      "runtime_seconds": 6.908687291999996,
+      "status": "frozen_exploratory_selection"
+    },
+    {
+      "model": "tsb_intermittent_v1",
+      "params": {
+        "alpha": 0.2,
+        "beta": 0.2
+      },
+      "mean_rmsle": 0.50469326674243,
+      "std_rmsle": 0.024128668567999167,
+      "runtime_seconds": 6.892927667000038,
+      "status": "exploratory"
+    },
+    {
+      "model": "tsb_intermittent_v1",
+      "params": {
+        "alpha": 0.3,
+        "beta": 0.1
+      },
+      "mean_rmsle": 0.5115458100174282,
+      "std_rmsle": 0.026879019526253763,
+      "runtime_seconds": 7.113657000000018,
+      "status": "exploratory"
+    }
+  ],
+  "overall_model_comparison": {
+    "tsb_intermittent_v1": {
+      "mean": 0.5051522590622218,
+      "std": 0.043948388842293844,
+      "max": 0.5586432801717403
+    },
+    "seasonal_median_28_recursive_v1": {
+      "mean": 0.5403836544934788,
+      "std": 0.12440679683390815,
+      "max": 0.6858473668404635
+    },
+    "seasonal_naive_7_recursive_v1": {
+      "mean": 0.5690757924724636,
+      "std": 0.054529662264419645,
+      "max": 0.6396517597291681
+    },
+    "global_ridge_log1p_v1": {
+      "mean": 0.7779702302978234,
+      "std": 0.03721018651537158,
+      "max": 0.822549617849743
+    },
+    "global_histgb_poisson_v1": {
+      "mean": 0.8802610590535406,
+      "std": 0.03269601465705732,
+      "max": 0.9274225351476154
+    },
+    "zero_fallback_v1": {
+      "mean": 4.430153905670554,
+      "std": 0.027425210451177687,
+      "max": 4.453417435331274
+    }
+  },
+  "exploratory_recommendation": "tsb_intermittent_v1",
+  "seasonal_naive_relative_improvement_percentage": 12.654310114125034,
+  "fold_improvement_percentages": {
+    "2017-03-31": 14.50093153049723,
+    "2017-04-30": 12.523035302014684,
+    "2017-05-31": 10.484777351444041,
+    "2017-06-30": 12.897265474943609
+  },
+  "practical_threshold_percentage": 2.0,
+  "performance_gate": "pass_with_residual_dependence_risk",
+  "diagnostics": {
+    "selected_exploratory_model": "tsb_intermittent_v1",
+    "overall_bias_units": -32.36168299822391,
+    "nonnegative_violations": 0,
+    "ljung_box_aggregate_daily_residuals": {
+      "1": {
+        "statistic": 9.271279051934721,
+        "p_value": 0.002327750920400709
+      },
+      "7": {
+        "statistic": 52.45705295224207,
+        "p_value": 4.7444942651321854e-09
+      }
+    },
+    "mean_rmsle_by_horizon": {
+      "1": 0.5969272504633998,
+      "10": 0.47231371898210156,
+      "11": 0.48397650068761405,
+      "12": 0.50046515453298,
+      "13": 0.5167306003020988,
+      "14": 0.4965091302107846,
+      "15": 0.48257169097062536,
+      "16": 0.4997174880554808,
+      "2": 0.5921042591103964,
+      "3": 0.48943200873359594,
+      "4": 0.48249573704239695,
+      "5": 0.45949109914304,
+      "6": 0.4610984371549113,
+      "7": 0.4659807342774265,
+      "8": 0.48637048157377855,
+      "9": 0.4984924563436896
+    },
+    "mean_rmsle_by_series_class": {
+      "all_zero": 0.0,
+      "dense": 0.4763995145506016,
+      "highly_intermittent": 0.446956795113206,
+      "intermittent": 0.5657170622699144
+    },
+    "worst_absolute_errors": [
+      {
+        "date": "2017-04-02",
+        "store_nbr": 9,
+        "family": "GROCERY I",
+        "actual": 38422.625,
+        "prediction": 6730.041157060456,
+        "residual": 31692.583842939544,
+        "absolute_error": 31692.583842939544
+      },
+      {
+        "date": "2017-04-11",
+        "store_nbr": 32,
+        "family": "GROCERY I",
+        "actual": 20602.0,
+        "prediction": 2715.8520163164535,
+        "residual": 17886.147983683546,
+        "absolute_error": 17886.147983683546
+      },
+      {
+        "date": "2017-04-12",
+        "store_nbr": 32,
+        "family": "GROCERY I",
+        "actual": 20106.0,
+        "prediction": 2715.8520163164535,
+        "residual": 17390.147983683546,
+        "absolute_error": 17390.147983683546
+      },
+      {
+        "date": "2017-06-04",
+        "store_nbr": 46,
+        "family": "GROCERY I",
+        "actual": 24744.0,
+        "prediction": 10633.101514455553,
+        "residual": 14110.898485544447,
+        "absolute_error": 14110.898485544447
+      },
+      {
+        "date": "2017-04-01",
+        "store_nbr": 46,
+        "family": "GROCERY I",
+        "actual": 24394.0,
+        "prediction": 10447.715588790074,
+        "residual": 13946.284411209926,
+        "absolute_error": 13946.284411209926
+      },
+      {
+        "date": "2017-04-01",
+        "store_nbr": 48,
+        "family": "GROCERY I",
+        "actual": 22255.0,
+        "prediction": 8731.292299216102,
+        "residual": 13523.707700783898,
+        "absolute_error": 13523.707700783898
+      },
+      {
+        "date": "2017-04-01",
+        "store_nbr": 44,
+        "family": "GROCERY I",
+        "actual": 24134.0,
+        "prediction": 10616.454400661522,
+        "residual": 13517.545599338478,
+        "absolute_error": 13517.545599338478
+      },
+      {
+        "date": "2017-05-07",
+        "store_nbr": 31,
+        "family": "GROCERY I",
+        "actual": 16992.516,
+        "prediction": 4364.519969294219,
+        "residual": 12627.99603070578,
+        "absolute_error": 12627.99603070578
+      },
+      {
+        "date": "2017-04-01",
+        "store_nbr": 45,
+        "family": "GROCERY I",
+        "actual": 23930.0,
+        "prediction": 11538.09975992273,
+        "residual": 12391.90024007727,
+        "absolute_error": 12391.90024007727
+      },
+      {
+        "date": "2017-06-04",
+        "store_nbr": 47,
+        "family": "BEVERAGES",
+        "actual": 21062.0,
+        "prediction": 8760.1336700488,
+        "residual": 12301.8663299512,
+        "absolute_error": 12301.8663299512
+      }
+    ]
+  },
+  "interpretation_and_stress": {
+    "global_ridge_log1p_v1": {
+      "top_absolute_ridge_coefficients_associative": [
+        {
+          "feature": "categorical__family_BEVERAGES",
+          "coefficient": 3.644663994356125
+        },
+        {
+          "feature": "categorical__family_GROCERY I",
+          "coefficient": 3.548514219157114
+        },
+        {
+          "feature": "categorical__family_BABY CARE",
+          "coefficient": -3.2361690664313403
+        },
+        {
+          "feature": "categorical__family_BOOKS",
+          "coefficient": -3.2230091448217495
+        },
+        {
+          "feature": "categorical__family_PRODUCE",
+          "coefficient": 3.2041626491508297
+        },
+        {
+          "feature": "categorical__family_HOME APPLIANCES",
+          "coefficient": -3.143678164433912
+        },
+        {
+          "feature": "categorical__family_CLEANING",
+          "coefficient": 3.042049442483425
+        },
+        {
+          "feature": "categorical__family_HARDWARE",
+          "coefficient": -2.754886928892639
+        },
+        {
+          "feature": "categorical__family_DAIRY",
+          "coefficient": 2.7071950825012494
+        },
+        {
+          "feature": "categorical__family_SCHOOL AND OFFICE SUPPLIES",
+          "coefficient": -2.5757256752094375
+        },
+        {
+          "feature": "categorical__family_BREAD/BAKERY",
+          "coefficient": 2.362808672999175
+        },
+        {
+          "feature": "categorical__family_PERSONAL CARE",
+          "coefficient": 1.9547645129858862
+        },
+        {
+          "feature": "categorical__family_POULTRY",
+          "coefficient": 1.9473709501535699
+        },
+        {
+          "feature": "categorical__family_MEATS",
+          "coefficient": 1.9433702714765257
+        },
+        {
+          "feature": "categorical__family_BEAUTY",
+          "coefficient": -1.923912028501341
+        }
+      ],
+      "stress_tests": {
+        "remove_promotions": {
+          "prediction_mean_change_percentage": -34.074869841203245,
+          "rmsle": 0.7715558080742253
+        },
+        "missing_sales_lags": {
+          "prediction_mean_change_percentage": -45.7276740016297,
+          "rmsle": 0.7745924119293258
+        }
+      }
+    },
+    "global_histgb_poisson_v1": {
+      "oos_permutation_importance_associative": [
+        {
+          "feature": "onpromotion",
+          "rmsle_increase": 1.0722623436063206
+        },
+        {
+          "feature": "sales_lag_16",
+          "rmsle_increase": 1.0652014372455687
+        },
+        {
+          "feature": "sales_lag_28",
+          "rmsle_increase": 0.2886196941221649
+        },
+        {
+          "feature": "sales_lag_364",
+          "rmsle_increase": 0.26608068519984884
+        },
+        {
+          "feature": "sales_lag_371",
+          "rmsle_increase": 0.21522049665231624
+        },
+        {
+          "feature": "sales_lag_35",
+          "rmsle_increase": 0.1144506038149834
+        },
+        {
+          "feature": "sales_lag_365",
+          "rmsle_increase": 0.044256436921171205
+        },
+        {
+          "feature": "family",
+          "rmsle_increase": 0.0026556879660187827
+        },
+        {
+          "feature": "day_of_month",
+          "rmsle_increase": 0.0008255781980075483
+        },
+        {
+          "feature": "weekly_cos",
+          "rmsle_increase": 0.00028617883545689615
+        },
+        {
+          "feature": "type",
+          "rmsle_increase": 0.0002292476773554375
+        },
+        {
+          "feature": "day_of_week",
+          "rmsle_increase": 0.00019405311018316773
+        },
+        {
+          "feature": "weekly_sin",
+          "rmsle_increase": 0.0001022105938376372
+        },
+        {
+          "feature": "store_nbr",
+          "rmsle_increase": 9.138403347419555e-05
+        },
+        {
+          "feature": "horizon",
+          "rmsle_increase": 1.2485525271999087e-05
+        }
+      ],
+      "stress_tests": {
+        "remove_promotions": {
+          "prediction_mean_change_percentage": -8.61388792625032,
+          "rmsle": 0.840860025640103
+        },
+        "missing_sales_lags": {
+          "prediction_mean_change_percentage": -74.7912754137927,
+          "rmsle": 2.0510318643209278
+        }
+      }
+    }
+  },
+  "limitations": [
+    "All results are exploratory; the 2017-07-30 confirmatory origin and competition test remain unopened.",
+    "The compact global-model feature subset omits oil, transactions, and holidays; later ablation may add them under the Phase 6 contract.",
+    "Ridge coefficients and stress responses are predictive associations, not causal effects.",
+    "TSB is primarily a segment challenger; its overall metric is not a routing recommendation."
+  ]
+}

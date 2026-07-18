@@ -1,0 +1,36 @@
+{
+  "generated_at_utc": "2026-07-18T04:33:11.411350+00:00",
+  "catalog_path": "configs/model_candidates.json",
+  "catalog_version": "1.0",
+  "forecast_horizon_days": 16,
+  "retained_count": 6,
+  "rejected_or_deferred_count": 5,
+  "candidate_ids": [
+    "zero_fallback_v1",
+    "seasonal_naive_7_recursive_v1",
+    "seasonal_median_28_recursive_v1",
+    "tsb_intermittent_v1",
+    "global_ridge_log1p_v1",
+    "global_histgb_poisson_v1"
+  ],
+  "required_phase8_candidates": [
+    "zero_fallback_v1",
+    "seasonal_naive_7_recursive_v1",
+    "seasonal_median_28_recursive_v1"
+  ],
+  "information_contracts": [
+    "origin_history_only with recursive multi-step probability decay",
+    "past_target_classification_only",
+    "phase6_direct_multi_output_16_day",
+    "recursive_target_only; each forecast uses the most recent observed or previously forecast lag-7 value",
+    "recursive_target_only; weekday median uses the four latest origin-available weekly observations"
+  ],
+  "compute_tiers": {
+    "high": 0,
+    "low": 1,
+    "minimal": 3,
+    "moderate": 2
+  },
+  "validation_errors": [],
+  "gate": "pass_for_baseline_implementation"
+}

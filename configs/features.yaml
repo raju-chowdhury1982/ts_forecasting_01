@@ -1,0 +1,35 @@
+strategy: direct_multi_output
+horizon_days: 16
+
+target_transform_candidates:
+  - identity
+  - log1p
+  - first_difference
+  - seasonal_difference_7
+
+observed_past_features:
+  sales_lags_days: [16, 21, 28, 35, 364, 365, 371]
+  sales_rolling_windows_days: [7, 28, 56]
+  rolling_shift_days: 16
+  transaction_lags_days: [16, 21, 28]
+  oil_lag_days: 16
+  oil_imputation: forward_fill_to_lagged_source_date_only
+
+known_future_features:
+  - onpromotion
+  - calendar
+  - fourier_weekly_and_annual
+  - scoped_holidays
+
+static_features:
+  - city
+  - state
+  - type
+  - cluster
+
+policies:
+  preserve_original_target_for_scoring: true
+  clip_or_delete_outliers: false
+  model_specific_imputation_fit_inside_fold: true
+  scaling_fit_inside_fold: true
+  backward_fill_oil: false

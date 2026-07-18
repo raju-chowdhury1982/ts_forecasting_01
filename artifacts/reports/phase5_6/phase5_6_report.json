@@ -1,0 +1,79 @@
+{
+  "generated_at_utc": "2026-07-18T04:27:20.637522+00:00",
+  "contract_hash": "960800f208afe53c73013de5cb5fb4ee20f2b5a0277567e7199a6b3c6afbfdb6",
+  "strategy": "direct_multi_output_16_day_batch",
+  "forecast_origin_rule": "target-derived and observed-past values use lags >=16; known-future/static values may align to target date",
+  "target_in_feature_tables": false,
+  "raw_target_unchanged": true,
+  "outputs": {
+    "validation": {
+      "origin": "2017-07-30",
+      "rows": 28512,
+      "columns": 40,
+      "min_horizon": 1,
+      "max_horizon": 16
+    },
+    "competition_test": {
+      "origin": "2017-08-15",
+      "rows": 28512,
+      "columns": 40,
+      "min_horizon": 1,
+      "max_horizon": 16
+    }
+  },
+  "feature_columns": [
+    "onpromotion",
+    "horizon",
+    "sales_lag_16",
+    "sales_lag_21",
+    "sales_lag_28",
+    "sales_lag_35",
+    "sales_lag_364",
+    "sales_lag_365",
+    "sales_lag_371",
+    "sales_rolling_mean_7_shift_16",
+    "sales_rolling_mean_28_shift_16",
+    "sales_rolling_mean_56_shift_16",
+    "transactions_lag_16",
+    "transactions_lag_21",
+    "transactions_lag_28",
+    "oil_origin_safe",
+    "oil_age_days",
+    "city",
+    "state",
+    "type",
+    "cluster",
+    "event_count",
+    "is_holiday",
+    "is_event",
+    "is_work_day",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "year",
+    "is_weekend",
+    "is_payday",
+    "is_post_earthquake_candidate",
+    "weekly_sin",
+    "weekly_cos",
+    "annual_sin",
+    "annual_cos",
+    "feature_origin"
+  ],
+  "test_null_counts": {},
+  "policies": {
+    "target": "untouched sales retained outside feature tables for scoring",
+    "target_transform_candidates": [
+      "identity",
+      "log1p",
+      "first_difference",
+      "seasonal_difference_7"
+    ],
+    "outliers": "retain unchanged; event indicators and robust candidates may model valid extremes",
+    "missing_lags": "preserve as missing for model-specific fold-fitted handling; never backfill from future",
+    "scaling": "model-specific and fit within each training fold only",
+    "oil": "forward-fill only through lagged source date; expose staleness; never backward-fill",
+    "holidays": "exclude transferred original dates; scope national/regional/local events to store metadata"
+  },
+  "gate": "pass_for_candidate_and_backtest_design"
+}

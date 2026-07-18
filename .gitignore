@@ -4,3 +4,5 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 data/raw/
+data/processed/v1/phase6/*.csv
+artifacts/reports/phase8_13/exploratory_predictions.csv

@@ -1,0 +1,20 @@
+{
+  "seed": 20260718,
+  "horizon_days": 16,
+  "training_window_days": 365,
+  "exploratory_origins": ["2017-03-31", "2017-04-30", "2017-05-31", "2017-06-30"],
+  "tuning_origins": ["2017-04-30", "2017-05-31"],
+  "reserved_confirmatory_origin": "2017-07-30",
+  "primary_metric": "RMSLE",
+  "practical_improvement_threshold_percentage": 2.0,
+  "ridge_alpha_grid": [1.0, 10.0, 100.0],
+  "histgb_grid": [
+    {"learning_rate": 0.08, "max_leaf_nodes": 31, "max_iter": 60, "l2_regularization": 1.0},
+    {"learning_rate": 0.05, "max_leaf_nodes": 63, "max_iter": 80, "l2_regularization": 5.0}
+  ],
+  "tsb_grid": [
+    {"alpha": 0.1, "beta": 0.1},
+    {"alpha": 0.2, "beta": 0.2},
+    {"alpha": 0.3, "beta": 0.1}
+  ]
+}

@@ -13,7 +13,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
 ```
 
-## Reproduce Phases 0–3
+## Reproduce Phases 0–13
 
 ```bash
 MPLCONFIGDIR=/tmp/store_sales_mpl XDG_CACHE_HOME=/tmp/store_sales_cache \
@@ -21,6 +21,18 @@ MPLCONFIGDIR=/tmp/store_sales_mpl XDG_CACHE_HOME=/tmp/store_sales_cache \
 
 MPLCONFIGDIR=/tmp/store_sales_mpl XDG_CACHE_HOME=/tmp/store_sales_cache \
   .venv/bin/python src/analysis/profile_temporal.py
+
+MPLCONFIGDIR=/tmp/store_sales_mpl XDG_CACHE_HOME=/tmp/store_sales_cache \
+  .venv/bin/python src/analysis/test_assumptions.py
+
+MPLCONFIGDIR=/tmp/store_sales_mpl XDG_CACHE_HOME=/tmp/store_sales_cache \
+  .venv/bin/python src/features/build_features.py
+
+.venv/bin/python src/models/select_candidates.py
+
+LOKY_MAX_CPU_COUNT=8 MPLCONFIGDIR=/tmp/store_sales_mpl \
+  XDG_CACHE_HOME=/tmp/store_sales_cache \
+  .venv/bin/python -m src.evaluation.backtest_models
 
 MPLCONFIGDIR=/tmp/store_sales_mpl XDG_CACHE_HOME=/tmp/store_sales_cache \
   .venv/bin/python -m unittest discover -s tests -v
